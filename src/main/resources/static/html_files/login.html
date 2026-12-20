@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="loginPageTitle">Login | Saathi</title>
+
+    <link rel="stylesheet" href="../css_files/login.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a href="index.html" class="brand">
+            <img src="../images/Saathi_logo.png" alt="Saathi Logo">
+        </a>
+
+        <a href="../html_files/index.html"
+           class="back-link"
+           data-i18n="loginBackHome">
+            ← Back to Home
+        </a>
+
+    </header>
+
+    <main class="login-container">
+
+        <section class="login-image">
+
+            <div class="image-overlay">
+
+                <p class="eyebrow" data-i18n="loginHeroEyebrow">
+                    YOUR COMPANION, ALWAYS
+                </p>
+
+                <h1 data-i18n="loginHeroTitle">
+                    Welcome back to Saathi.
+                </h1>
+
+                <p data-i18n="loginHeroDescription">
+                    A little care, a little guidance and a companion
+                    by your side, every day.
+                </p>
+
+                <span class="tagline">हर पल, आपके संग।</span>
+
+            </div>
+
+        </section>
+
+        <section class="login-section">
+
+            <div class="login-card">
+
+                <div class="login-heading">
+
+                    <p class="eyebrow" data-i18n="loginEyebrow">
+                        WELCOME BACK
+                    </p>
+
+                    <h2 data-i18n="loginHeading">
+                        Sign in to your account
+                    </h2>
+
+                    <p data-i18n="loginDescription">
+                        Enter your registered email and password
+                        to continue.
+                    </p>
+
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email" data-i18n="loginEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            data-i18n-placeholder="loginEmailPlaceholder"
+                            maxlength="254"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password" data-i18n="loginPassword">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                data-i18n-placeholder="loginPasswordPlaceholder"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Show password"
+                                data-i18n="loginShowPassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p
+                        id="loginMessage"
+                        class="login-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="login-button"
+                        data-i18n="loginButton"
+                    >
+                        Login
+                    </button>
+
+                </form>
+
+                <div class="register-prompt">
+
+                    <p>
+                        <span data-i18n="loginNewUser">
+                            New to Saathi?
+                        </span>
+
+                        <a href="registration.html"
+                           data-i18n="loginCreateAccount">
+                            Create an account
+                        </a>
+                    </p>
+
+                </div>
+
+                <p class="privacy-note" data-i18n="loginPrivacyNote">
+                    Your journey with Saathi starts here.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <p data-i18n="loginFooter">
+            © 2026 Saathi. हर पल, आपके संग।
+        </p>
+
+        <div>
+            <a href="terms.html" data-i18n="loginTerms">Terms</a>
+            <a href="privacy.html" data-i18n="loginPrivacy">Privacy</a>
+        </div>
+
+    </footer>
+
+    <script src="../js_files/translations.js"></script>
+    <script src="../js_files/login.js"></script>
+
+</body>
+</html>

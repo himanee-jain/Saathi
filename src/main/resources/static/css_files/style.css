@@ -1,0 +1,979 @@
+
+/* =====================================================
+   SAATHI — HOMEPAGE STYLES
+   Theme: Winter Forest | Cream | Forest Green | Gold
+===================================================== */
+
+/* 1. DESIGN VARIABLES */
+:root {
+    --cream: #F4EBDD;
+    --paper: #FFFCF6;
+    --forest: #0D2A1D;
+    --forest-light: #193D2D;
+    --sage: #78947A;
+    --burgundy: #762E43;
+    --gold: #C69B62;
+    --text: #25352C;
+    --muted: #68736A;
+    --white: #FFFFFF;
+
+    --heading-font: "Playfair Display", Georgia, serif;
+    --body-font: "DM Sans", Arial, sans-serif;
+
+    --container: 1180px;
+    --transition: 0.3s ease;
+}
+
+/* 2. RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--body-font);
+    background: var(--paper);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+select {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.section-container {
+    width: min(var(--container), 88%);
+    margin: auto;
+}
+
+.section-padding {
+    padding: 105px 0;
+}
+
+/* 3. COMMON BUTTONS */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 25px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.button-primary {
+    background: var(--burgundy);
+    color: var(--white);
+    border: 1px solid var(--burgundy);
+}
+
+.button-primary:hover {
+    background: #5D2033;
+    transform: translateY(-2px);
+}
+
+.button-outline {
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.08);
+}
+
+.button-outline:hover {
+    background: var(--white);
+    color: var(--forest);
+}
+
+.button-light {
+    background: var(--cream);
+    color: var(--forest);
+    border: 1px solid var(--cream);
+}
+
+.button-light:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--burgundy);
+    font-size: 14px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 4px;
+}
+
+/* 4. NAVIGATION */
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(13, 42, 29, 0.78);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    width: min(1320px, 92%);
+    min-height: 82px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+}
+
+
+/* SAATHI HEADER LOGO */
+.brand {
+    width: 150px;
+    height: 65px;
+    flex: 0 0 150px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+.brand img {
+    display: block;
+    width: 145px;
+    height: 60px;
+    max-width: 145px;
+    max-height: 60px;
+    object-fit: contain;
+}
+
+.brand-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.brand-name {
+    font-family: var(--heading-font);
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-menu > a {
+    color: rgba(255,255,255,0.88);
+    font-size: 13px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-menu > a:hover {
+    color: var(--gold);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.nav-actions select {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 4px;
+    padding: 8px 10px;
+    outline: none;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.nav-actions select option {
+    color: var(--forest);
+    background: var(--white);
+}
+
+.login-link {
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.login-link:hover {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: var(--white);
+    margin: 5px 0;
+    transition: var(--transition);
+}
+
+/* 5. HERO */
+.hero {
+    position: relative;
+    min-height: 720px;
+    height: 90vh;
+    max-height: 870px;
+    display: flex;
+    align-items: center;
+    background:
+        url("../images/winter-forest.jpg")
+        center 55% / cover no-repeat,
+        var(--forest);
+    color: var(--white);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 24, 16, 0.88) 0%,
+            rgba(5, 24, 16, 0.66) 48%,
+            rgba(5, 24, 16, 0.20) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(5, 24, 16, 0.40),
+            transparent 45%
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(var(--container), 88%);
+    margin: 55px auto 0;
+    max-width: 1180px;
+}
+
+.hero-eyebrow,
+.section-eyebrow {
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    max-width: 730px;
+    font-family: var(--heading-font);
+    font-size: clamp(40px, 5.0vw, 65px);
+    line-height: 1.16;
+    font-weight: 500;
+    letter-spacing: -1.2px;
+}
+
+.hero-tagline {
+    margin-top: 19px;
+    color: #E5C99E;
+    font-family: var(--heading-font);
+    font-size: 25px;
+}
+
+.hero-description {
+    max-width: 550px;
+    margin-top: 17px;
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.hero-bottom {
+    position: absolute;
+    z-index: 2;
+    bottom: 32px;
+    left: 6%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: rgba(255,255,255,0.8);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hero-line {
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* 6. SECTION HEADINGS */
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-heading .section-eyebrow {
+    color: var(--burgundy);
+}
+
+.section-heading h2,
+.about-content h2,
+.language-content h2,
+.closing-content h2 {
+    font-family: var(--heading-font);
+    color: var(--forest);
+    font-size: clamp(31px, 3.5vw, 44px);
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.section-heading p{
+    font-size: large;
+}
+
+/* 7. ABOUT */
+.about-section {
+    background: var(--paper);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-image {
+    height: 460px;
+    overflow: hidden;
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.about-image:hover img {
+    transform: scale(1.04);
+}
+
+.about-content .section-eyebrow {
+    color: var(--burgundy);
+}
+
+.about-content h2 {
+    margin-bottom: 23px;
+}
+
+.about-content p:not(.section-eyebrow) {
+    color: var(--burgundy);
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+/* 8. PURPOSE */
+.purpose-section {
+    background: var(--forest);
+    color: var(--white);
+}
+
+.purpose-section .section-heading h2 {
+    color: var(--white);
+}
+
+.purpose-section .section-heading > p:last-child {
+    color: rgba(255,255,255,0.7);
+}
+
+.purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.purpose-card {
+    min-height: 245px;
+    padding: 34px 30px;
+    background: var(--forest-light);
+    border: 1px solid rgba(255,255,255,0.10);
+    transition: var(--transition);
+}
+
+.purpose-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.purpose-number {
+    display: block;
+    color: var(--gold);
+    font-family: var(--heading-font);
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+.purpose-card h3 {
+    font-family: var(--heading-font);
+    font-size: 23px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.purpose-card p {
+    color: rgba(255,255,255,0.72);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* 9. HOW IT WORKS */
+.how-section {
+    background: var(--cream);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.step-card {
+    position: relative;
+    padding: 15px 10px 20px 25px;
+    border-left: 1px solid rgba(118,46,67,0.35);
+}
+
+.step-number {
+    display: block;
+    color: var(--burgundy);
+    font-family: var(--heading-font);
+    font-size: 38px;
+    margin-bottom: 22px;
+}
+
+.step-card h3 {
+    color: var(--forest);
+    font-family: var(--heading-font);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* 10. LANGUAGES */
+.language-section {
+    background: var(--paper);
+}
+
+.language-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.language-content .section-eyebrow {
+    color: var(--burgundy);
+}
+
+.language-content h2 {
+    margin-bottom: 20px;
+}
+
+.language-content > p:last-child {
+    max-width: 470px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.language-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.language-list span {
+    padding: 15px 8px;
+    text-align: center;
+    background: var(--cream);
+    border: 1px solid rgba(13,42,29,0.08);
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.language-list span:hover {
+    background: var(--forest);
+    color: var(--white);
+    border-color: var(--forest);
+}
+
+/* 11. CLOSING CTA */
+.closing-section {
+    position: relative;
+    padding: 100px 20px;
+    text-align: center;
+    color: var(--white);
+    background:
+        linear-gradient(
+            rgba(7, 31, 20, 0.88),
+            rgba(7, 31, 20, 0.91)
+        ),
+        url("/images/winter-forest.jpg")
+        center 70% / cover no-repeat;
+}
+
+.closing-content {
+    max-width: 720px;
+    margin: auto;
+}
+
+.closing-content h2 {
+    color: var(--white);
+}
+
+.closing-content .section-eyebrow {
+    color: var(--gold);
+}
+
+.eyebrow p{
+    color: var(--burgundy);
+}
+
+.closing-tagline {
+    margin: 18px 0 28px;
+    color: #E5C99E;
+    font-family: var(--heading-font);
+    font-size: 23px;
+}
+
+/* 12. FOOTER */
+.site-footer {
+    background: #091E15;
+    color: var(--white);
+    padding: 70px 0 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 55px;
+}
+
+.footer-brand > p {
+    max-width: 270px;
+    color: rgba(255,255,255,0.62);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+.footer-brand > p:first-of-type {
+    color: var(--gold);
+    font-family: var(--heading-font);
+    font-size: 17px;
+}
+
+.footer-logo {
+    color: var(--white);
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-column h3 {
+    color: var(--gold);
+    font-family: var(--heading-font);
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.footer-column a {
+    width: fit-content;
+    color: rgba(255,255,255,0.67);
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.footer-column a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding: 20px 6%;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+}
+
+/* 13. ANIMATIONS */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content {
+    animation: fadeUp 0.9s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 14. TABLET */
+@media (max-width: 1000px) {
+    .navbar {
+        width: 90%;
+    }
+
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .about-grid {
+        gap: 45px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 15. MOBILE NAVIGATION */
+@media (max-width: 760px) {
+    .navbar {
+        min-height: 72px;
+    }
+
+    .menu-toggle {
+        display: block;
+        z-index: 102;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 6% 25px;
+        background: var(--forest);
+        border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu > a {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .nav-actions {
+        flex-wrap: wrap;
+        padding-top: 17px;
+    }
+
+    .brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 76px;
+}
+
+.brand img {
+    width: 155px;
+    height: 62px;
+    object-fit: contain;
+    display: block;
+}
+
+    .hero {
+        min-height: 650px;
+        height: 88vh;
+        background-position: 58% center;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 9vw, 54px);
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .section-padding {
+        padding: 75px 0;
+    }
+
+    .about-grid,
+    .language-layout {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .about-image {
+        height: 330px;
+    }
+
+    .purpose-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .purpose-card {
+        min-height: auto;
+    }
+
+    .language-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .closing-section {
+        padding: 75px 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px 20px;
+    }
+}
+
+/* 16. SMALL MOBILE */
+@media (max-width: 420px) {
+    .section-container {
+        width: 88%;
+    }
+
+    .hero {
+        min-height: 620px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-buttons .button {
+        width: 100%;
+    }
+
+    .section-heading h2,
+    .about-content h2,
+    .language-content h2,
+    .closing-content h2 {
+        font-size: 30px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* =====================================
+   MULTILINGUAL FONT SIZE ADJUSTMENTS
+===================================== */
+
+/* Default English */
+html[lang="en"] body {
+    font-size: 15px;
+}
+
+/* Hindi */
+html[lang="hi"] body {
+    font-size: 14px;
+}
+
+/* Marathi */
+html[lang="mr"] body {
+    font-size: 14px;
+}
+
+/* Bengali */
+html[lang="bn"] body {
+    font-size: 14px;
+}
+
+/* Tamil */
+html[lang="ta"] body {
+    font-size: 14px;
+}
+
+/* Telugu */
+html[lang="te"] body {
+    font-size: 14px;
+}
+
+/* Gujarati */
+html[lang="gu"] body {
+    font-size: 14px;
+}
+
+/* Kannada */
+html[lang="kn"] body {
+    font-size: 14px;
+}
+
+/* Malayalam */
+html[lang="ml"] body {
+    font-size: 13px;
+}
+
+/* Punjabi */
+html[lang="pa"] body {
+    font-size: 14px;
+}
+
+/* Odia */
+html[lang="or"] body {
+    font-size: 14px;
+}
+
+
+/* Navigation text */
+html[lang]:not([lang="en"]) .nav-menu > a,
+html[lang]:not([lang="en"]) .login-link {
+    font-size: 12px;
+}
+
+/* Hero heading */
+html[lang]:not([lang="en"]) .hero h1 {
+    font-size: clamp(34px, 4.5vw, 58px);
+    line-height: 1.35;
+    letter-spacing: 0;
+}
+
+/* Hero description */
+html[lang]:not([lang="en"]) .hero-description {
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* Section headings */
+html[lang]:not([lang="en"]) .section-heading h2,
+html[lang]:not([lang="en"]) .about-content h2,
+html[lang]:not([lang="en"]) .language-content h2,
+html[lang]:not([lang="en"]) .closing-content h2 {
+    font-size: clamp(28px, 3.2vw, 39px);
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+/* Paragraphs and cards */
+html[lang]:not([lang="en"]) .about-content p,
+html[lang]:not([lang="en"]) .purpose-card p,
+html[lang]:not([lang="en"]) .step-card p,
+html[lang]:not([lang="en"]) .language-content > p {
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Buttons */
+html[lang]:not([lang="en"]) .button {
+    font-size: 13px;
+    line-height: 1.5;
+}

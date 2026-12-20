@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b20">
+<title>My Care Circle | Saathi</title>
+<link rel="stylesheet" href="../css_files/care-circle.css">
+</head>
+<body>
+<header class="top">
+  <a href="dashboard.html" class="back">← Dashboard</a>
+  <div class="brand"><a href="../html_files/index.html" class="brand">
+        <img src="../images/Saathi_logo.png" alt="Saathi Logo">
+    </a>
+ </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">PEOPLE WHO MATTER</p>
+    <h1>My Care Circle</h1>
+    <p>Stay connected with the people who support you.</p>
+  </section>
+  <p id="pageMessage" class="message" role="status">Loading your Care Circle…</p>
+  <section id="elderSection" hidden>
+    <div class="section-head"><div><p class="eyebrow">YOUR CONNECTIONS</p><h2>Approved caregivers</h2></div></div>
+    <div id="approvedList" class="cards"></div>
+    <div class="section-head pending-head"><div><p class="eyebrow">NEEDS YOUR RESPONSE</p><h2>Pending requests</h2></div></div>
+    <div id="pendingList" class="cards"></div>
+  </section>
+  <section id="caregiverSection" hidden>
+    <div class="section-head"><div><p class="eyebrow">YOUR CONNECTIONS</p><h2>Connection requests & status</h2></div></div>
+    <div id="caregiverConnections" class="cards"></div>
+    <article class="form-card">
+      <p class="eyebrow">SEND A REQUEST</p><h2>Connect with an elder or individual</h2>
+      <p class="hint">Enter the details exactly as registered in their Saathi account. They must approve your request.</p>
+      <form id="requestForm">
+        <label for="elderName">Their full name</label><input id="elderName" required maxlength="100">
+        <label for="elderEmail">Their registered email</label><input id="elderEmail" type="email" required>
+        <label for="elderMobile">Their registered mobile number</label><input id="elderMobile" required>
+        <label for="relationship">Your relationship</label><input id="relationship" required maxlength="50" placeholder="e.g. Daughter, Son, Nurse">
+        <button type="submit">Send connection request</button>
+        <p id="formMessage" class="message" role="status"></p>
+      </form>
+    </article>
+  </section>
+</main>
+<script src="../js_files/care-circle.js"></script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+
+/* =====================================
+   SAATHI AUTHENTICATION PAGES
+===================================== */
+
+:root {
+    --cream: #F4EBDD;
+    --paper: #FFFCF6;
+    --forest: #0D2A1D;
+    --sage: #78947A;
+    --burgundy: #762E43;
+    --gold: #C69B62;
+    --text: #26352C;
+    --muted: #737D73;
+    --border: #E5DDCF;
+    --white: #FFFFFF;
+    --danger: #B23A48;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =====================================
+   PAGE LAYOUT
+===================================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+}
+
+
+/* =====================================
+   LEFT VISUAL SECTION
+===================================== */
+
+.auth-visual {
+    position: relative;
+    min-height: 100vh;
+    padding: 35px 55px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    color: var(--white);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(7, 28, 19, 0.45),
+            rgba(7, 28, 19, 0.85)
+        ),
+        url("../images/registration.jpg") center / cover no-repeat;
+}
+
+.auth-logo {
+    display: inline-flex;
+    align-items: center;
+    width: 155px;
+    height: 70px;
+    overflow: hidden;
+}
+
+.auth-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.visual-content {
+    max-width: 500px;
+    margin: auto 0;
+    padding: 60px 0;
+}
+
+.eyebrow {
+    display: block;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.visual-content h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4vw, 55px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.visual-content p {
+    max-width: 410px;
+    color: #E8E8DF;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.visual-tagline {
+    display: inline-block;
+    margin-top: 35px;
+    color: var(--gold);
+    font-size: 20px;
+}
+
+
+/* =====================================
+   FORM SECTION
+===================================== */
+
+.auth-form-section {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 35px 45px;
+    background: var(--paper);
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 650px;
+}
+
+.back-home {
+    display: inline-block;
+    color: var(--forest);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.back-home:hover {
+    color: var(--burgundy);
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-heading .eyebrow {
+    margin-bottom: 8px;
+}
+
+.form-heading h2 {
+    color: var(--forest);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 35px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.form-heading p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   FORM FIELDS
+===================================== */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    color: var(--forest);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    background: #FFFFFF;
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #A1A69F;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(120, 148, 122, 0.15);
+}
+
+
+/* =====================================
+   CONSENT
+===================================== */
+
+.consent-group {
+    margin: 5px 0 20px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+
+    color: #515B52;
+    font-size: 12px;
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    accent-color: var(--forest);
+}
+
+.checkbox-label a {
+    color: var(--burgundy);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   BUTTON
+===================================== */
+
+.auth-button {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: var(--forest);
+    color: var(--white);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background 0.25s, transform 0.25s;
+}
+
+.auth-button:hover {
+    background: var(--burgundy);
+    transform: translateY(-2px);
+}
+
+.auth-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =====================================
+   VALIDATION MESSAGES
+===================================== */
+
+.error-message {
+    display: block;
+    min-height: 0;
+    margin-top: 4px;
+    color: var(--danger);
+    font-size: 11px;
+}
+
+.form-message {
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-message.error {
+    color: var(--danger);
+}
+
+.form-message.success {
+    color: var(--forest);
+}
+
+
+/* =====================================
+   BOTTOM TEXT
+===================================== */
+
+.auth-switch {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.auth-switch a {
+    color: var(--burgundy);
+    font-weight: 700;
+}
+
+.auth-footer {
+    margin-top: 28px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 950px) {
+
+    .auth-page {
+        grid-template-columns: 0.75fr 1.25fr;
+    }
+
+    .auth-visual {
+        padding: 30px;
+    }
+
+    .auth-form-section {
+        padding: 30px 25px;
+    }
+
+    .visual-content h1 {
+        font-size: 38px;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .auth-page {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .auth-visual {
+        min-height: 290px;
+        padding: 20px 25px;
+        background-position: center 45%;
+    }
+
+    .auth-logo {
+        width: 125px;
+        height: 55px;
+    }
+
+    .visual-content {
+        padding: 25px 0 15px;
+    }
+
+    .visual-content .eyebrow {
+        margin-bottom: 8px;
+    }
+
+    .visual-content h1 {
+        font-size: 31px;
+        max-width: 450px;
+        margin-bottom: 10px;
+    }
+
+    .visual-content p {
+        font-size: 13px;
+    }
+
+    .visual-tagline {
+        margin-top: 12px;
+        font-size: 17px;
+    }
+
+    .auth-form-section {
+        padding: 28px 20px 40px;
+    }
+
+    .back-home {
+        margin-bottom: 22px;
+    }
+
+    .form-heading h2 {
+        font-size: 30px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .auth-form-section {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .form-heading h2 {
+        font-size: 27px;
+    }
+
+    .visual-content h1 {
+        font-size: 28px;
+    }
+}
+
+.password-hint {
+    display: block;
+    margin-top: 6px;
+    color: #737D73;
+    font-size: 11px;
+    line-height: 1.6;
+}

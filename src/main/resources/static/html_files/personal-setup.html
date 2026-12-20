@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b20">
+    <title>Personal Setup | Saathi</title>
+    <link rel="stylesheet" href="../css_files/personal-setup.css">
+</head>
+
+<body>
+<main class="setup-container">
+
+    <header class="setup-header">
+        <a href="index.html" class="brand">
+            <img src="../images/Saathi_logo.png" alt="Saathi Logo">
+        </a>
+        <p class="tagline" data-i18n="tagline">हर पल, आपके संग।</p>
+    </header>
+
+    <section class="setup-card">
+
+        <div class="setup-heading">
+            <span class="eyebrow" data-i18n="eyebrow">A little about you</span>
+            <h1 id="setupTitle">Let's make Saathi feel like home.</h1>
+            <p id="setupDescription">A few details will help us make everyday life more comfortable.</p>
+        </div>
+
+        <div class="progress-area">
+            <div class="progress-info">
+                <span id="stepLabel">Step 1 of 4</span>
+                <span id="progressPercent">25%</span>
+            </div>
+            <div class="progress-track">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- ELDER / INDIVIDUAL SETUP -->
+        <div id="regularSetup">
+
+            <!-- STEP 1: DAILY ROUTINE -->
+            <section class="setup-step active" data-step="0">
+                <h2 data-i18n="dailyRhythm">Your daily rhythm</h2>
+                <p class="step-description" data-i18n="dailyRhythmDesc">
+                    Tell us about your usual day. You can change these times later.
+                </p>
+
+                <div class="time-grid">
+                    <div class="form-group">
+                        <label data-i18n="wakeUp">Wake-up time</label>
+                        <div class="time-picker" id="wakeTime"></div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="breakfast">Breakfast</label>
+                        <div class="time-picker" id="breakfastTime"></div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="lunch">Lunch</label>
+                        <div class="time-picker" id="lunchTime"></div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="dinner">Dinner</label>
+                        <div class="time-picker" id="dinnerTime"></div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="bedtime">Bedtime</label>
+                        <div class="time-picker" id="bedTime"></div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="dailyCheckIn">Daily check-in</label>
+                        <div class="time-picker" id="checkInTime"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2: WELLNESS -->
+            <section class="setup-step" data-step="1">
+                <h2 data-i18n="littleReminders">Little reminders, just for you</h2>
+                <p class="step-description" data-i18n="littleRemindersDesc">
+                    Choose the gentle reminders you'd like Saathi to provide.
+                </p>
+
+                <div class="reminder-options">
+
+                    <label class="option-card">
+                        <input type="checkbox" id="mealReminders" checked>
+                        <span>
+                            <strong data-i18n="mealReminders">Meal reminders</strong>
+                            <small data-i18n="mealRemindersDesc">Gentle reminders around mealtimes.</small>
+                        </span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="checkbox" id="waterReminders" checked>
+                        <span>
+                            <strong data-i18n="hydrationReminders">Hydration reminders</strong>
+                            <small data-i18n="hydrationRemindersDesc">A little nudge to drink water.</small>
+                        </span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="checkbox" id="medicineReminders">
+                        <span>
+                            <strong data-i18n="medicineReminders">Medicine reminders</strong>
+                            <small data-i18n="medicineRemindersDesc">Reminders based on your own schedule.</small>
+                        </span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="checkbox" id="movementReminders">
+                        <span>
+                            <strong data-i18n="movementReminders">Movement reminders</strong>
+                            <small data-i18n="movementRemindersDesc">Gentle prompts to stretch or move.</small>
+                        </span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="checkbox" id="greetingReminders" checked>
+                        <span>
+                            <strong data-i18n="dailyGreetings">Daily greetings</strong>
+                            <small data-i18n="dailyGreetingsDesc">A warm hello to start your day.</small>
+                        </span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="checkbox" id="wellnessReminders" checked>
+                        <span>
+                            <strong data-i18n="wellnessCheckIns">Wellness check-ins</strong>
+                            <small data-i18n="wellnessCheckInsDesc">Occasional check-ins to see how you're doing.</small>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- HYDRATION SCHEDULE -->
+                <div class="schedule-panel" id="hydrationScheduleFields">
+                    <h3 data-i18n="hydrationSchedule">Hydration schedule</h3>
+                    <p class="schedule-description" data-i18n="hydrationScheduleDesc">
+                        Choose when Saathi should gently remind you to drink water.
+                    </p>
+
+                    <div class="time-grid">
+                        <div class="form-group">
+                            <label data-i18n="startTime">Start time</label>
+                            <div class="time-picker" id="hydrationStartTime"></div>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="endTime">End time</label>
+                            <div class="time-picker" id="hydrationEndTime"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hydrationIntervalMinutes" data-i18n="remindEvery">Remind me every</label>
+                        <select id="hydrationIntervalMinutes">
+                            <option value="30" data-i18n="30min">30 minutes</option>
+                            <option value="60" selected data-i18n="1hour">1 hour</option>
+                            <option value="90" data-i18n="1hour30">1 hour 30 minutes</option>
+                            <option value="120" data-i18n="2hours">2 hours</option>
+                            <option value="180" data-i18n="3hours">3 hours</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- MEDICINE SCHEDULE -->
+                <div class="schedule-panel" id="medicineScheduleFields" hidden>
+                    <h3 data-i18n="medicineSchedule">Medicine schedule</h3>
+                    <p class="schedule-description" data-i18n="medicineScheduleDesc">
+                        Add the times at which you would like Saathi to remind you about your medicines.
+                    </p>
+
+                    <div id="medicineTimesContainer">
+                        <div class="medicine-time-row">
+                            <div class="form-group">
+                                <label data-i18n="medicineReminder1">Medicine reminder 1</label>
+                                <div class="time-picker" id="medicineTime1"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="secondary-button" id="addMedicineTimeBtn" data-i18n="addMedicineTime">
+                        + Add another medicine time
+                    </button>
+                </div>
+
+                <!-- MOVEMENT SCHEDULE -->
+                <div class="schedule-panel" id="movementScheduleFields" hidden>
+                    <h3 data-i18n="movementSchedule">Movement schedule</h3>
+                    <p class="schedule-description" data-i18n="movementScheduleDesc">
+                        Choose the hours during which Saathi should remind you to stretch or move.
+                    </p>
+
+                    <div class="time-grid">
+                        <div class="form-group">
+                            <label data-i18n="startTime">Start time</label>
+                            <div class="time-picker" id="movementStartTime"></div>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="endTime">End time</label>
+                            <div class="time-picker" id="movementEndTime"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="movementIntervalMinutes" data-i18n="remindEvery">Remind me every</label>
+                        <select id="movementIntervalMinutes">
+                            <option value="30" data-i18n="30min">30 minutes</option>
+                            <option value="60" data-i18n="1hour">1 hour</option>
+                            <option value="90" data-i18n="1hour30">1 hour 30 minutes</option>
+                            <option value="120" selected data-i18n="2hours">2 hours</option>
+                            <option value="180" data-i18n="3hours">3 hours</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="small-note" data-i18n="notMedicalAdvice">
+                    These are everyday reminders, not medical advice.
+                </p>
+            </section>
+
+            <!-- STEP 3: CARE CIRCLE -->
+            <section class="setup-step" data-step="2">
+                <h2 data-i18n="careCircle">Your circle of care</h2>
+                <p class="step-description" data-i18n="careCircleDesc">
+                    Add people you'd like to stay connected with.
+                </p>
+
+                <div id="careCircleMembers">
+                    <div class="member-card">
+                        <div class="form-group">
+                            <label data-i18n="name">Name</label>
+                            <input type="text" class="member-name"
+                                   placeholder="Enter their name"
+                                   data-i18n-placeholder="enterName">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="relationship">Relationship</label>
+                            <input type="text" class="member-relationship"
+                                   placeholder="e.g. Daughter, Son, Friend"
+                                   data-i18n-placeholder="relationshipPlaceholder">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="email">Email</label>
+                            <input type="email" class="member-email"
+                                   placeholder="Enter their email"
+                                   data-i18n-placeholder="enterEmail">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" id="addMemberBtn" class="secondary-button" data-i18n="addPerson">
+                    + Add another person
+                </button>
+            </section>
+
+            <!-- STEP 4: NOTIFICATIONS -->
+            <section class="setup-step" data-step="3">
+                <h2 data-i18n="stayConnected">Stay connected</h2>
+                <p class="step-description" data-i18n="stayConnectedDesc">
+                    Choose how Saathi can reach you.
+                </p>
+
+                <label class="consent-card">
+                    <input type="checkbox" id="enableNotifications" checked>
+                    <span>
+                        <strong data-i18n="enableNotifications">Enable notifications</strong>
+                        <small data-i18n="notificationsDesc">
+                            Receive reminders and important updates from Saathi.
+                        </small>
+                    </span>
+                </label>
+
+                <label class="consent-card">
+                    <input type="checkbox" id="setupConsent" required>
+                    <span>
+                        <strong data-i18n="setupPreferencesConsent">I agree to my setup preferences</strong>
+                        <small data-i18n="setupPreferencesDesc">
+                            I understand that I can update these preferences later.
+                        </small>
+                    </span>
+                </label>
+            </section>
+        </div>
+
+        <!-- CAREGIVER SETUP -->
+        <div id="caregiverSetup" hidden>
+
+            <!-- CAREGIVER STEP 1 -->
+            <section class="setup-step active" data-caregiver-step="0">
+                <h2 data-i18n="whoCaringFor">Who are you caring for?</h2>
+                <p class="step-description" data-i18n="findElderDesc">
+                    Let's find the person you'd like to connect with on Saathi.
+                </p>
+
+                <div class="form-group">
+                    <label for="elderName" data-i18n="elderFullName">Elder's full name</label>
+                    <input type="text" id="elderName" placeholder="Enter their full name"
+                           data-i18n-placeholder="elderFullNamePlaceholder">
+                </div>
+
+                <div class="form-group">
+                    <label for="elderEmail" data-i18n="elderRegisteredEmail">Elder's registered email</label>
+                    <input type="email" id="elderEmail" placeholder="Enter their Saathi email address"
+                           data-i18n-placeholder="elderEmailPlaceholder">
+                </div>
+
+                <div class="form-group">
+                    <label for="elderMobile" data-i18n="elderMobile">Elder's mobile number</label>
+                    <input type="tel" id="elderMobile" maxlength="10" inputmode="numeric"
+                           placeholder="10-digit mobile number"
+                           data-i18n-placeholder="mobilePlaceholder">
+                </div>
+
+                <p class="small-note" data-i18n="elderMustHaveAccount">
+                    The elder must already have a Saathi account to approve your connection.
+                </p>
+            </section>
+
+            <!-- CAREGIVER STEP 2 -->
+            <section class="setup-step" data-caregiver-step="1">
+                <h2 data-i18n="yourConnection">Tell us about your connection</h2>
+                <p class="step-description" data-i18n="relationshipDesc">
+                    This helps Saathi understand your relationship.
+                </p>
+
+                <div class="form-group">
+                    <label for="caregiverRelationship" data-i18n="yourRelationship">
+                        Your relationship with the elder
+                    </label>
+
+                    <select id="caregiverRelationship">
+                        <option value="" data-i18n="selectRelationship">Select relationship</option>
+                        <option value="Son" data-i18n="son">Son</option>
+                        <option value="Daughter" data-i18n="daughter">Daughter</option>
+                        <option value="Spouse" data-i18n="spouse">Spouse</option>
+                        <option value="Sibling" data-i18n="sibling">Brother / Sister</option>
+                        <option value="Grandchild" data-i18n="grandchild">Grandchild</option>
+                        <option value="Relative" data-i18n="relative">Other relative</option>
+                        <option value="Friend" data-i18n="friend">Friend</option>
+                        <option value="Professional caregiver" data-i18n="professionalCaregiver">Professional caregiver</option>
+                        <option value="Other" data-i18n="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="consent-card">
+                    <input type="checkbox" id="elderApprovalConsent">
+                    <span>
+                        <strong data-i18n="requestElderApproval">Request the elder's approval</strong>
+                        <small data-i18n="elderApprovalDesc">
+                            I understand that the elder must approve this connection before I can access the caregiver dashboard.
+                        </small>
+                    </span>
+                </div>
+
+                <p class="small-note" data-i18n="privacyPermission">
+                    No private information will be shared without the elder's permission.
+                </p>
+            </section>
+
+            <!-- CAREGIVER STEP 3 -->
+            <section class="setup-step" data-caregiver-step="2">
+                <h2 data-i18n="reachYou">How should Saathi reach you?</h2>
+                <p class="step-description" data-i18n="caregiverNotificationsDesc">
+                    Choose the notifications you'd like to receive after approval.
+                </p>
+
+                <div class="reminder-options">
+                    <label class="option-card">
+                        <input type="checkbox" id="caregiverCheckInAlerts" checked>
+                        <span>
+                            <strong data-i18n="checkInUpdates">Check-in updates</strong>
+                            <small data-i18n="checkInUpdatesDesc">Updates about the elder's check-ins, if shared.</small>
+                        </span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="checkbox" id="caregiverReminderAlerts" checked>
+                        <span>
+                            <strong data-i18n="reminderUpdates">Reminder updates</strong>
+                            <small data-i18n="reminderUpdatesDesc">Updates about reminders the elder has shared.</small>
+                        </span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="checkbox" id="caregiverImportantAlerts" checked>
+                        <span>
+                            <strong data-i18n="importantNotifications">Important notifications</strong>
+                            <small data-i18n="importantNotificationsDesc">Important alerts related to the approved care connection.</small>
+                        </span>
+                    </label>
+                </div>
+
+                <p class="small-note" data-i18n="preferencesLater">
+                    You can change these preferences later.
+                </p>
+            </section>
+
+            <!-- CAREGIVER STEP 4 -->
+            <section class="setup-step" data-caregiver-step="3">
+                <h2 data-i18n="oneLastStep">One last step</h2>
+                <p class="step-description" data-i18n="reviewRequestDesc">
+                    Review your connection request before sending it.
+                </p>
+
+                <div class="review-card">
+                    <div class="review-row">
+                        <span data-i18n="elderNameLabel">Elder's name</span>
+                        <strong id="reviewElderName">Not provided</strong>
+                    </div>
+                    <div class="review-row">
+                        <span data-i18n="elderEmailLabel">Elder's email</span>
+                        <strong id="reviewElderEmail">Not provided</strong>
+                    </div>
+                    <div class="review-row">
+                        <span data-i18n="relationshipLabel">Relationship</span>
+                        <strong id="reviewRelationship">Not selected</strong>
+                    </div>
+                </div>
+
+                <label class="consent-card">
+                    <input type="checkbox" id="caregiverFinalConsent">
+                    <span>
+                        <strong data-i18n="confirmRequest">Confirm connection request</strong>
+                        <small data-i18n="confirmRequestDesc">
+                            I confirm that these details are correct and understand that dashboard access will remain restricted until the elder approves my request.
+                        </small>
+                    </span>
+                </label>
+            </section>
+        </div>
+
+        <!-- MESSAGES -->
+        <div id="setupError" class="message error-message" role="alert"></div>
+        <div id="setupMessage" class="message success-message" role="status"></div>
+
+        <!-- PENDING APPROVAL -->
+        <section id="pendingApprovalScreen" hidden>
+            <div class="pending-icon">⌛</div>
+            <h2 data-i18n="waitingApproval">Waiting for approval</h2>
+
+            <p data-i18n="requestSubmitted">
+                Your connection request has been submitted. The elder must approve it before you can access the caregiver dashboard.
+            </p>
+
+            <p class="pending-status">
+                <strong data-i18n="status">Status:</strong>
+                <span data-i18n="pendingElderApproval">Pending elder approval</span>
+            </p>
+
+            <p class="small-note" data-i18n="enableNotificationsForResponse">
+                Enable notifications so Saathi can inform you when the elder responds to your request.
+            </p>
+
+            <button type="button" id="enablePushNotifications" class="primary-button"
+                    data-i18n="enableNotificationsButton">
+                Enable Notifications
+            </button>
+
+            <p id="pushNotificationMessage" class="small-note" aria-live="polite"></p>
+
+            <a href="login.html" class="primary-button" data-i18n="returnLogin">
+                Return to login
+            </a>
+        </section>
+
+        <!-- NAVIGATION -->
+        <div class="setup-navigation" id="setupNavigation">
+            <button type="button" id="previousBtn" class="secondary-button" data-i18n="back">
+                Back
+            </button>
+            <button type="button" id="nextBtn" class="primary-button" data-i18n="continue">
+                Continue
+            </button>
+            <button type="button" id="finishBtn" class="primary-button" hidden data-i18n="finishSetup">
+                Finish setup
+            </button>
+        </div>
+    </section>
+
+    <footer class="setup-footer" data-i18n="footer">
+        Saathi · Here with you, every step of the way.
+    </footer>
+</main>
+
+<script src="../js_files/translations.js"></script>
+<script src="../js_files/common.js"></script>
+<script src="../js_files/personal-setup.js"></script>
+</body>
+</html>

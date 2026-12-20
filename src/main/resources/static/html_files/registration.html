@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Saathi</title>
+
+    <link rel="stylesheet" href="../css_files/registration.css">
+</head>
+
+<body>
+
+<main class="auth-page">
+
+    <!-- Left visual section -->
+    <section class="auth-visual">
+
+        <a href="../html_files/index.html" class="auth-logo">
+            <img src="../images/Saathi_logo.png" alt="Saathi logo">
+        </a>
+
+        <div class="visual-content">
+
+            <span class="eyebrow" data-i18n="regWelcome">
+                WELCOME TO SAATHI
+            </span>
+
+            <h1 data-i18n="regHeroTitle">
+                A little more care. A little more connection.
+            </h1>
+
+            <p data-i18n="regHeroDescription">
+                Create your account and make everyday life
+                more comfortable, confident and connected.
+            </p>
+
+            <span class="visual-tagline">हर पल, आपके संग।</span>
+
+        </div>
+
+    </section>
+
+    <!-- Registration form section -->
+    <section class="auth-form-section">
+
+        <div class="auth-form-container">
+
+            <a href="../html_files/index.html"
+               class="back-home"
+               data-i18n="regBack">
+                ← Back to home
+            </a>
+
+            <div class="form-heading">
+
+                <span class="eyebrow" data-i18n="regEyebrow">
+                    LET'S GET STARTED
+                </span>
+
+                <h2 data-i18n="regFormTitle">
+                    Create your account
+                </h2>
+
+                <p data-i18n="regIntro">
+                    Tell us a little about yourself.
+                </p>
+
+            </div>
+
+            <form id="registrationForm" novalidate>
+
+                <!-- Full name -->
+                <div class="form-group">
+
+                    <label for="fullName" data-i18n="regFullName">
+                        Full name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        data-i18n-placeholder="regFullNamePlaceholder"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <small class="error-message" id="fullNameError"></small>
+
+                </div>
+
+                <!-- Email and mobile -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="email" data-i18n="regEmail">
+                            Email address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="name@example.com"
+                            data-i18n-placeholder="regEmailPlaceholder"
+                            autocomplete="email"
+                            maxlength="254"
+                            required
+                        >
+
+                        <small class="error-message" id="emailError"></small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="mobile" data-i18n="regMobile">
+                            Mobile number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="mobile"
+                            name="mobile"
+                            placeholder="10-digit mobile number"
+                            data-i18n-placeholder="regMobilePlaceholder"
+                            maxlength="10"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                            required
+                        >
+
+                        <small class="error-message" id="mobileError"></small>
+
+                    </div>
+
+                </div>
+
+                <!-- Date of birth and gender -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="dateOfBirth" data-i18n="regDob">
+                            Date of birth
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dateOfBirth"
+                            name="dateOfBirth"
+                            required
+                        >
+
+                        <small class="error-message" id="dateOfBirthError"></small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="gender" data-i18n="regGender">
+                            Gender
+                        </label>
+
+                        <select id="gender" name="gender" required>
+
+                            <option value="" data-i18n="regSelectGender">
+                                Select Gender
+                            </option>
+
+                            <option value="female" data-i18n="regFemale">
+                                Female
+                            </option>
+
+                            <option value="male" data-i18n="regMale">
+                                Male
+                            </option>
+
+                            <option value="other" data-i18n="regOther">
+                                Other
+                            </option>
+
+                            <option value="prefer_not_to_say" data-i18n="regPreferNot">
+                                Prefer not to say
+                            </option>
+
+                        </select>
+
+                        <small class="error-message" id="genderError"></small>
+
+                    </div>
+
+                </div>
+
+                <!-- Account type -->
+                <div class="form-group">
+
+                    <label for="accountType" data-i18n="regAccountType">
+                        I am registering as
+                    </label>
+
+                    <select id="accountType" name="accountType" required>
+
+                        <option value="" data-i18n="regChooseAccount">
+                            Choose account type
+                        </option>
+
+                        <option value="elder" data-i18n="regElder">
+                            Elder
+                        </option>
+
+                        <option value="individual" data-i18n="regIndividual">
+                            Individual
+                        </option>
+
+                        <option value="caregiver" data-i18n="regCaregiver">
+                            Caregiver
+                        </option>
+
+                    </select>
+
+                    <small class="error-message" id="accountTypeError"></small>
+
+                </div>
+
+                <!-- Password section -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="password" data-i18n="regPassword">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a strong password"
+                            data-i18n-placeholder="regPasswordPlaceholder"
+                            minlength="8"
+                            maxlength="64"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <small class="password-hint" data-i18n="regPasswordHint">
+                            8–64 characters, including uppercase, lowercase,
+                            a number and a special character.
+                        </small>
+
+                        <small class="error-message" id="passwordError"></small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword" data-i18n="regConfirmPassword">
+                            Confirm password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Re-enter your password"
+                            data-i18n-placeholder="regConfirmPasswordPlaceholder"
+                            minlength="8"
+                            maxlength="64"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <small class="error-message" id="confirmPasswordError"></small>
+
+                    </div>
+
+                </div>
+
+                <!-- Consent -->
+                <div class="consent-group">
+
+                    <label class="checkbox-label">
+
+                        <input type="checkbox" id="termsConsent" required>
+
+                        <span>
+                            <span data-i18n="regTermsPrefix">I agree to the</span>
+
+                            <a href="../html_files/terms.html"
+                               target="_blank"
+                               data-i18n="regTermsLink">
+                                Terms of Service
+                            </a>
+
+                            <span data-i18n="regAnd">and</span>
+
+                            <a href="../html_files/privacy.html"
+                               target="_blank"
+                               data-i18n="regPrivacyLink">
+                                Privacy Policy
+                            </a>.
+                        </span>
+
+                    </label>
+
+                    <small class="error-message" id="termsConsentError"></small>
+
+                    <label class="checkbox-label">
+
+                        <input type="checkbox" id="notificationConsent" required>
+
+                        <span data-i18n="regNotificationConsent">
+                            I agree to receive Saathi reminders and
+                            care-related notifications.
+                        </span>
+
+                    </label>
+
+                    <small class="error-message" id="notificationConsentError"></small>
+
+                </div>
+
+                <p id="registrationMessage"
+                   class="form-message"
+                   aria-live="polite"></p>
+
+                <button type="submit" class="auth-button" data-i18n="regSubmit">
+                    Create my account
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+
+                <span data-i18n="regExisting">
+                    Already have an account?
+                </span>
+
+                <a href="../html_files/login.html" data-i18n="regLogin">
+                    Log in
+                </a>
+
+            </p>
+
+            <p class="auth-footer">
+                Saathi — हर पल, आपके संग।
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="../js_files/translations.js"></script>
+<script src="../js_files/registration.js"></script>
+
+</body>
+</html>

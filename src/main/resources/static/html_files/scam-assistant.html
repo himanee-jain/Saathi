@@ -1,0 +1,152 @@
+<!--Testing msg-->
+<!--Your bank account will be blocked today! Click this link to complete your KYC verification and share your OTP immediately.-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D211B">
+
+    <title>Scam Protection | Saathi</title>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <link rel="stylesheet" href="../css_files/scam-assistant.css">
+</head>
+<!--Your bank account will be blocked today! Click this link to complete your KYC verification and share your OTP immediately.-->
+<body>
+
+    <div class="scam-screen">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <a href="index.html" class="brand">
+                <img src="../images/Saathi_logo.png"
+                     alt="Saathi"
+                     class="saathi-logo">
+            </a>
+
+            <div class="header-label">
+                <span class="status-dot"></span>
+                SCAM PROTECTION
+            </div>
+
+            <a href="../html_files/dashboard.html" class="back-link">
+                Back to Saathi
+            </a>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="scam-main">
+
+            <section class="intro">
+
+                <span class="eyebrow">YOUR DIGITAL SAFETY COMPANION</span>
+
+                <h1>Let's check before you trust.</h1>
+
+                <p>
+                    Received a suspicious message, link or payment request?
+                    Share it with Saathi.
+                </p>
+
+            </section>
+
+             <section id="resultSection" class="result-card" hidden>
+
+                <div class="result-heading">
+                    <span class="eyebrow">SAATHI'S ASSESSMENT</span>
+                    <span id="riskBadge" class="risk-badge">ASSESSING</span>
+                </div>
+
+                <h2 id="resultTitle">Your safety matters.</h2>
+
+                <div id="analysisContent" class="analysis-content"></div>
+
+                <p class="result-note">
+                    Saathi's assessment is AI-based and cannot independently
+                    verify a caller, website or transaction.
+                </p>
+
+            </section>
+
+            <!-- INPUT CARD -->
+            <section class="checker-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Check something suspicious</h2>
+                        <p>Paste the message or describe what happened.</p>
+                    </div>
+
+                    <div class="shield-icon">
+                        <span><i class="fa-solid fa-shield"></i></span>
+                    </div>
+                </div>
+
+                <label for="scamContent">
+                    MESSAGE OR SITUATION
+                </label>
+
+                <textarea
+                    id="scamContent"
+                    maxlength="5000"
+                    placeholder="Paste a suspicious SMS, WhatsApp message, link description, call details or payment request here..."
+                ></textarea>
+
+                <div class="input-footer">
+                    <span>Never enter your OTP, UPI PIN or password.</span>
+                    <span id="characterCount">0 / 5000</span>
+                </div>
+
+                <button id="checkScamButton" class="check-button">
+                    <span>Check with Saathi</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+
+                <p id="errorMessage" class="error-message" role="alert"></p>
+
+            </section>
+
+            <!-- RESULT -->
+           
+
+            <!-- SAFETY NOTE -->
+            <section class="safety-note">
+
+                <div class="safety-symbol">!</div>
+
+                <div>
+                    <h3>Remember</h3>
+                    <p>
+                        Never share your OTP, UPI PIN, CVV or password
+                        with anyone, even someone claiming to be from your bank.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bottom-footer">
+
+            <div class="footer-tagline">
+                <span>हर पल, आपके संग।</span>
+                <small>SAATHI • YOUR COMPANION</small>
+            </div>
+
+            <a href="../html_files/voice-assistant.html">Talk to Saathi</a>
+
+        </footer>
+
+    </div>
+
+    <script src="../js_files/scam-assistant.js"></script>
+
+</body>
+</html>

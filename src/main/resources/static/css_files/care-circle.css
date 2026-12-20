@@ -1,0 +1,278 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fae7f8;
+    color: #22052f;
+    font-family: Arial, sans-serif;
+}
+
+.top {
+    height: 76px;
+    background: #1f011b;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 max(5vw, 20px);
+}
+
+.back {
+    color: #f4ebdd;
+    text-decoration: none;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 21px;
+}
+
+.brand span {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #e4d4b8;
+    margin-top: 4px;
+}
+
+.wrap {
+    width: min(960px, 90%);
+    margin: 42px auto 80px;
+}
+
+.intro {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #806443;
+    font-weight: 700;
+    margin: 0 0 9px;
+}
+
+.intro h1 {
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: clamp(34px, 6vw, 48px);
+    margin: 0 0 10px;
+    color: #102b20;
+}
+
+.intro > p:last-child,
+.hint {
+    color: #5d685f;
+    line-height: 1.6;
+}
+
+.section-head {
+    margin: 30px 0 15px;
+}
+
+.section-head h2,
+.form-card h2 {
+    font-family: Georgia, serif;
+    margin: 0;
+    font-size: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+}
+
+.person-card,
+.form-card {
+    background: #b6a7ba;
+    border: 1px solid #e5dac8;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 24px #1733260b;
+}
+
+.person-card h3 {
+    margin: 0 0 7px;
+    font-size: 19px;
+}
+
+.person-card p {
+    margin: 5px 0;
+    color: #fafbfa;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 10px;
+    border-radius: 30px;
+    background: #e8efe8;
+    color: #0c0012;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status.pending {
+    background: #f7edda;
+    color: #785313;
+}
+
+.actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 16px;
+    background: #183d2c;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button.reject {
+    background: #762e43;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.form-card {
+    margin-top: 32px;
+    max-width: 620px;
+}
+
+.form-card .hint {
+    font-size: 14px;
+}
+
+form {
+    display: grid;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8cdbb;
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    margin-bottom: 7px;
+}
+
+.message {
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #f9f3e8;
+    color: #5d503d;
+    line-height: 1.5;
+}
+
+.message.error {
+    background: #f8e8e8;
+    color: #8a2937;
+}
+
+.empty {
+    padding: 18px;
+    background: #fffdf8;
+    border-radius: 12px;
+    color: #68736b;
+    border: 1px dashed #cfc4b2;
+}
+
+.pending-head {
+    margin-top: 38px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #c69b62;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .wrap {
+        margin-top: 28px;
+    }
+
+    .top {
+        height: 68px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #c69b62;
+    outline-offset: 3px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.brand {
+    width: 150px;
+    height: 65px;
+    flex: 0 0 150px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+.brand img {
+    display: block;
+    width: 145px;
+    height: 60px;
+    max-width: 145px;
+    max-height: 60px;
+    object-fit: contain;
+}
+
+.brand-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.brand-name {
+    font-family: var(--heading-font);
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}

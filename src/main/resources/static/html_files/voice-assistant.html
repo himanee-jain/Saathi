@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D211B">
+
+    <title>Saathi | Your Companion</title>
+
+    
+    <link rel="stylesheet" href="../css_files/voice-assistant.css">
+</head>
+
+<body>
+
+<main class="assistant-screen">
+
+    <!-- HEADER -->
+    <header class="top-header">
+
+        <a href="index.html" class="brand">
+            <img src="../images/Saathi_logo.png" alt="Saathi" class="saathi-logo">
+        </a>
+
+        <div class="connection-status">
+            <span class="status-dot"></span>
+            <span>YOUR COMPANION</span>
+        </div>
+
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <section class="assistant-center">
+
+        <div class="welcome-text">
+            <span class="eyebrow">A MOMENT JUST FOR YOU</span>
+            <h1>Let's talk.</h1>
+            <p>A familiar voice, whenever you need one.</p>
+        </div>
+
+        <div class="voice-stage">
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+
+            <div class="frequency-container">
+                <canvas id="frequencyCanvas"></canvas>
+            </div>
+
+            <button
+                id="micButton"
+                class="mic-button"
+                aria-label="Start talking to Saathi"
+            >
+                <span class="mic-glow"></span>
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="2" width="6" height="13" rx="3"></rect>
+                    <path d="M5 11a7 7 0 0 0 14 0"></path>
+                    <path d="M12 18v4M9 22h6"></path>
+                </svg>
+            </button>
+
+        </div>
+
+        <div class="interaction-text">
+            <span class="interaction-label">TAP TO BEGIN</span>
+            <span class="interaction-subtitle">
+                Your Saathi is listening
+            </span>
+        </div>
+
+        <div class="voice-selector">
+    <label for="voiceSelect">SAATHI'S VOICE</label>
+
+   <select id="voiceSelect">
+    <option value="hi-IN-female">Female · Hindi</option>
+    <option value="en-IN-female" selected>Female · English</option>
+    <option value="en-IN-male">Male · English</option>
+</select>
+</div>
+
+
+    <!-- FOOTER -->
+    <footer class="bottom-footer">
+
+        <div class="footer-tagline">
+            <span>हर पल, आपके संग।</span>
+            <small>SAATHI • ALWAYS BY YOUR SIDE</small>
+        </div>
+
+         <a href="dashboard.html" class="nav-link active">
+                <span></span> Back to Saathi
+            </a>
+
+        <button
+            id="endCallButton"
+            class="end-call-button"
+            aria-label="End conversation"
+            title="End conversation"
+        >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 15a13 13 0 0 1 16 0"></path>
+                <path d="M7 17l-2 3M17 17l2 3"></path>
+                <path d="M9 14l-1 4M15 14l1 4"></path>
+            </svg>
+        </button>
+
+    </footer>
+
+</main>
+
+<script src="../js_files/voice-assistant.js"></script>
+
+</body>
+</html>

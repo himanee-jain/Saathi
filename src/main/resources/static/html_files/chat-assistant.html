@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b20">
+
+    <title>Chat with Saathi</title>
+
+    <link rel="stylesheet" href="../css_files/chat-assistant.css">
+</head>
+
+<body>
+
+<main class="chat-shell">
+
+    
+<header class="chat-header">
+
+    <a href="../html_files/index.html" class="brand">
+        <img src="../images/Saathi_logo.png" alt="Saathi Logo">
+    </a>
+
+    <div class="header-content">
+        <span class="eyebrow">YOUR PERSONAL COMPANION</span>
+
+        <h1>Let's talk.</h1>
+
+        <p class="intro">
+            Share your thoughts, plan your day and ask for a little help.
+            Saathi is always here to listen.
+        </p>
+    </div>
+
+    <a href="../html_files/dashboard.html" class="back-link">
+        <span aria-hidden="true">←</span>
+        Back to Dashboard
+    </a>
+
+</header>
+
+    <section class="chat-panel">
+
+        <div id="messages" class="messages" aria-live="polite">
+
+            <div class="bubble assistant">
+                Namaste! I'm Saathi. I'm here with you.
+                What would you like help with today?
+            </div>
+
+        </div>
+
+        <form id="chatForm" class="chat-form">
+
+            <textarea
+                id="messageInput"
+                rows="2"
+                maxlength="4000"
+                placeholder="Type your message..."
+                required
+            ></textarea>
+
+            <button id="sendButton" type="submit">
+                Send
+            </button>
+
+        </form>
+
+        <p id="statusMessage" class="status">
+            Saathi is ready to listen.
+        </p>
+
+    </section>
+
+    <footer>
+        Saathi · हर पल, आपके संग।
+    </footer>
+
+</main>
+
+<script src="../js_files/chat-assistant.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D2A1D">
+    <title>Settings | Saathi</title>
+    <link rel="stylesheet" href="../css_files/component.css">
+</head>
+<body>
+
+<main class="saathi-page">
+<div class="page-shell">
+
+    <header class="page-header">
+        <a class="brand-mark" href="index.html" aria-label="Saathi home">
+            <img src="../images/Saathi_logo.png" alt="Saathi">
+        </a>
+
+        <div class="header-actions">
+            <label class="sr-only" for="pageLanguage">Display language</label>
+
+            <select class="language-select" id="pageLanguage">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="mr">मराठी</option>
+                <option value="bn">বাংলা</option>
+                <option value="ta">தமிழ்</option>
+                <option value="te">తెలుగు</option>
+                <option value="gu">ગુજરાતી</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="ml">മലയാളം</option>
+                <option value="pa">ਪੰਜਾਬੀ</option>
+                <option value="or">ଓଡ଼ିଆ</option>
+            </select>
+
+            <a class="back-link" href="dashboard.html"
+               data-settings-i18n="back">← Back to Saathi</a>
+        </div>
+    </header>
+
+    <section class="page-intro">
+        <span class="page-eyebrow"
+              data-settings-i18n="eyebrow">YOUR SAATHI EXPERIENCE</span>
+
+        <h1 data-settings-i18n="title">Settings</h1>
+
+        <p data-settings-i18n="intro">
+            Make Saathi feel comfortable and familiar.
+            Your choices are saved on this device.
+        </p>
+    </section>
+
+    <section class="content-card" aria-labelledby="preferencesHeading">
+
+        <h2 id="preferencesHeading"
+            data-settings-i18n="preferences">Preferences</h2>
+
+        <div class="setting-row">
+            <div class="setting-copy">
+                <strong data-settings-i18n="displayLabel">
+                    App display language
+                </strong>
+
+                <small data-settings-i18n="displayHelp">
+                    Choose the language used for written information in
+                    Saathi. This does not change the language you speak
+                    to the voice assistant.
+                </small>
+            </div>
+
+            <div class="setting-control">
+                <select id="uiLanguage" aria-label="App display language">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="mr">मराठी</option>
+                    <option value="bn">বাংলা</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="gu">ગુજરાતી</option>
+                    <option value="kn">ಕನ್ನಡ</option>
+                    <option value="ml">മലയാളം</option>
+                    <option value="pa">ਪੰਜਾਬੀ</option>
+                    <option value="or">ଓଡ଼ିଆ</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            <div class="setting-copy">
+                <strong data-settings-i18n="voiceLabel">
+                    Saathi's voice
+                </strong>
+
+                <small data-settings-i18n="voiceHelp">
+                    Choose the voice used for spoken replies.
+                    You can speak to Saathi in any supported language.
+                </small>
+            </div>
+
+            <div class="setting-control">
+                <select id="voicePreference" aria-label="Saathi voice">
+                    <option value="hi-IN-female">Female · Hindi</option>
+                    <option value="en-IN-female">Female · English</option>
+                    <option value="en-IN-male">Male · English</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            <div class="setting-copy">
+                <strong data-settings-i18n="notificationsLabel">
+                    Browser notifications
+                </strong>
+
+                <small data-settings-i18n="notificationsHelp">
+                    Allow this browser to show Saathi notifications.
+                    Your browser may ask you to confirm permission.
+                </small>
+            </div>
+
+            <div class="setting-control">
+                <button class="secondary-action"
+                        id="notificationPermission"
+                        type="button"
+                        data-settings-i18n="enableNotifications">
+                    Enable notifications
+                </button>
+            </div>
+        </div>
+
+        <p id="settingsMessage"
+           class="notice"
+           role="status"
+           aria-live="polite"
+           hidden></p>
+
+    </section>
+
+    <section class="content-card">
+
+        <h2 data-settings-i18n="legalHeading">
+            Privacy and legal information
+        </h2>
+
+        <p data-settings-i18n="legalIntro">
+            Read how Saathi handles information and the terms
+            for using the service.
+        </p>
+
+        <div class="setting-row">
+            <div class="setting-copy">
+                <strong data-settings-i18n="privacyTitle">
+                    Privacy Policy
+                </strong>
+
+                <small data-settings-i18n="privacyHelp">
+                    Learn about information, account details
+                    and data handling.
+                </small>
+            </div>
+
+            <a class="primary-action"
+               href="privacy.html"
+               data-settings-i18n="viewPolicy">
+                View policy
+            </a>
+        </div>
+
+        <div class="setting-row">
+            <div class="setting-copy">
+                <strong data-settings-i18n="termsTitle">
+                    Terms &amp; Conditions
+                </strong>
+
+                <small data-settings-i18n="termsHelp">
+                    Understand the responsibilities and limits
+                    of the service.
+                </small>
+            </div>
+
+            <a class="primary-action"
+               href="terms.html"
+               data-settings-i18n="viewTerms">
+                View terms
+            </a>
+        </div>
+
+    </section>
+
+    <footer class="page-footer">
+        <span>हर पल, आपके संग।</span>
+
+        <a href="dashboard.html"
+           data-settings-i18n="dashboard">
+            Return to dashboard
+        </a>
+    </footer>
+
+</div>
+</main>
+
+<script src="../js_files/translations.js"></script>
+<script src="../js_files/settings.js"></script>
+
+</body>
+</html>

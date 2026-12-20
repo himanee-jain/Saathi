@@ -1,0 +1,561 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --forest: #0D211B;
+    --forest-light: #19382B;
+    --violet: #8963B5;
+    --violet-light: #C2A6E5;
+    --sage: #A1BDA1;
+    --gold: #D5B47A;
+    --cream: #F4EBDD;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--forest);
+    color: var(--cream);
+}
+
+.assistant-screen {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    background:
+        radial-gradient(ellipse at 50% 45%,
+            rgba(126, 83, 173, 0.24), transparent 32%),
+        radial-gradient(ellipse at 10% 90%,
+            rgba(57, 119, 78, 0.25), transparent 38%),
+        radial-gradient(ellipse at 95% 10%,
+            rgba(113, 75, 153, 0.16), transparent 35%),
+        linear-gradient(135deg,
+            #091A15 0%,
+            #102B20 45%,
+            #171B27 100%);
+}
+
+/* ATMOSPHERIC LIGHTING */
+
+.assistant-screen::before,
+.assistant-screen::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.assistant-screen::before {
+    width: 430px;
+    height: 430px;
+    background: rgba(132, 88, 183, 0.23);
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.assistant-screen::after {
+    width: 350px;
+    height: 350px;
+    background: rgba(68, 126, 86, 0.20);
+    bottom: -120px;
+    right: -70px;
+}
+
+/* HEADER */
+
+.top-header {
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    background: rgba(8, 24, 18, 0.20);
+    backdrop-filter: blur(15px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.saathi-logo {
+    width: 145px;
+    max-height: 70px;
+    object-fit: contain;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 17px;
+    border: 1px solid rgba(161,189,161,0.22);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.045);
+    color: #C4D4C5;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #9FC69F;
+    box-shadow: 0 0 12px #9FC69F;
+}
+
+/* CENTER CONTENT */
+
+.assistant-center {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.welcome-text {
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--violet-light);
+    font-weight: 600;
+}
+
+.welcome-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 53px);
+    font-weight: 500;
+    margin-top: 12px;
+    color: #FFF9F0;
+}
+
+.welcome-text p {
+    font-size: 14px;
+    color: #B9C4BB;
+    margin-top: 10px;
+}
+
+/* MICROPHONE STAGE */
+
+.voice-stage {
+    width: 330px;
+    height: 285px;
+    max-width: 90vw;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(180, 147, 218, 0.16);
+    pointer-events: none;
+}
+
+.orbit-one {
+    width: 205px;
+    height: 205px;
+}
+
+.orbit-two {
+    width: 255px;
+    height: 255px;
+    border-color: rgba(151, 185, 153, 0.13);
+}
+
+.orbit-three {
+    width: 300px;
+    height: 300px;
+    border-color: rgba(180, 147, 218, 0.09);
+}
+
+.frequency-container {
+    width: 100%;
+    height: 135px;
+    position: absolute;
+    top: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+#frequencyCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.mic-button {
+    width: 158px;
+    border-radius: 50%;
+    border: 1px solid rgba(209, 184, 237, 0.65);
+    background:
+        radial-gradient(circle at 35% 25%,
+            #A887D0,
+            #76539E 55%,
+            #48335F 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 4;
+    cursor: pointer;
+    box-shadow:
+        0 0 35px rgba(139, 99, 184, 0.48),
+        0 0 85px rgba(139, 99, 184, 0.20),
+        inset 0 3px 20px rgba(255,255,255,0.19);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.mic-button:hover {
+    transform: scale(1.06);
+    box-shadow:
+        0 0 50px rgba(165, 128, 208, 0.65),
+        0 0 100px rgba(139, 99, 184, 0.3);
+}
+
+.mic-button:active {
+    transform: scale(0.96);
+}
+
+.mic-button svg {
+    width: 57px;
+    height: 57px;
+    fill: none;
+    stroke: white;
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.mic-glow {
+    position: absolute;
+    inset: -15px;
+    border: 1px solid rgba(190, 162, 225, 0.38);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    animation: none;
+}
+
+.mic-button.active .mic-glow {
+    animation: micPulse 2s ease-out infinite;
+}
+
+@keyframes micPulse {
+    0% {
+        transform: scale(.92);
+        opacity: .85;
+    }
+    100% {
+        transform: scale(1.42);
+        opacity: 0;
+    }
+}
+
+/* INTERACTION LABEL */
+
+.interaction-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.interaction-label {
+    color: var(--violet-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.interaction-subtitle {
+    color: #AAB8AD;
+    font-size: 12px;
+}
+
+/* LANGUAGE */
+
+/* Larger microphone */
+.mic-button {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    transform: scale(1);
+}
+
+.mic-button svg {
+    width: 76px;
+    height: 85px;
+}
+
+/* Voice selector */
+.voice-selector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.voice-selector label {
+    color: #C2A6E5;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.voice-selector select {
+    width: 230px;
+    padding: 13px 18px;
+    border-radius: 30px;
+    border: 1px solid rgba(194, 166, 229, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+    color: #F4EBDD;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.voice-selector select option {
+    background: #19382B;
+    color: #F4EBDD;
+}
+
+/* Keep frequency visualization still when idle */
+#frequencyCanvas {
+    opacity: 0.35;
+}
+
+@media (max-width: 600px) {
+    .mic-button {
+        width: 175px;
+        height: 175px;
+    }
+
+    .mic-button svg {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+/* FOOTER */
+
+.bottom-footer {
+    width: 100%;
+    min-height: 95px;
+    padding: 18px 7%;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8, 24, 18, 0.28);
+    backdrop-filter: blur(15px);
+    margin-top: 20px;
+}
+
+.footer-tagline {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-tagline span {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: #E7D9F2;
+}
+
+.footer-tagline small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #91AD91;
+}
+
+.end-call-button {
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    border: 1px solid rgba(213,180,122,0.4);
+    background: rgba(213,180,122,0.09);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.end-call-button:hover {
+    background: rgba(213,180,122,0.22);
+    transform: scale(1.08);
+}
+
+.end-call-button svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ACTIVE MICROPHONE */
+
+.mic-button.active {
+    background:
+        radial-gradient(circle at 35% 25%,
+            #C0A2E7,
+            #8963B5 55%,
+            #50366F 100%);
+    box-shadow:
+        0 0 45px rgba(178, 144, 218, 0.72),
+        0 0 110px rgba(139, 99, 184, 0.40);
+}
+
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .top-header {
+        padding: 18px 5%;
+    }
+
+    .saathi-logo {
+        width: 112px;
+    }
+
+    .connection-status {
+        padding: 8px 11px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .assistant-center {
+        padding: 25px 15px;
+    }
+
+    .welcome-text h1 {
+        font-size: 38px;
+    }
+
+    .welcome-text p {
+        font-size: 12px;
+    }
+
+    .voice-stage {
+        transform: scale(.88);
+        margin: -10px 0;
+    }
+
+    .bottom-footer {
+        min-height: 82px;
+        padding: 15px 6%;
+    }
+
+    .footer-tagline span {
+        font-size: 16px;
+    }
+
+    .footer-tagline small {
+        font-size: 8px;
+    }
+
+    .end-call-button {
+        width: 46px;
+        height: 46px;
+    }
+}
+
+@media (max-height: 700px) {
+    .assistant-center {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .welcome-text {
+        margin-bottom: 0;
+    }
+
+    .voice-stage {
+        transform: scale(.82);
+        margin: -18px 0;
+    }
+
+    .language-control {
+        margin-top: 12px;
+    }
+
+    .bottom-footer {
+        min-height: 72px;
+    }
+}
+/* Larger microphone */
+.mic-button {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    transform: scale(1);
+}
+
+.mic-button svg {
+    width: 76px;
+    height: 76px;
+}
+
+ a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-menu > a {
+    color: rgba(255,255,255,0.88);
+    font-size: 13px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-menu > a:hover {
+    color: var(--gold);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+

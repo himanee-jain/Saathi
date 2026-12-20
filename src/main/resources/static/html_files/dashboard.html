@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b20">
+
+    <title>Dashboard | Saathi</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../css_files/dashboard.css">
+</head>
+
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+            <a href="index.html" class="brand">
+                <img src="../images/Saathi_logo.png" alt="Saathi logo">
+            </a>
+
+            <button type="button" class="sidebar-close" id="sidebarClose"
+                    aria-label="Close navigation">
+                ×
+            </button>
+        </div>
+
+        <p class="nav-heading">YOUR SPACE</p>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link">
+                <span><i class="fa-solid fa-house"></i></span> Home
+            </a>
+
+            <a href="dashboard.html" class="nav-link active">
+                <span><i class="fa-brands fa-dashcube"></i></span> Dashboard
+            </a>
+
+            <a href="personal-setup.html" class="nav-link">
+                <span><i class="fa-regular fa-alarm-clock"></i></span> My Daily Rhythm
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <span><i class="fa-solid fa-gear"></i></span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span>“</span>
+                <p>Every day is better when someone is by your side.</p>
+                <small>— Saathi</small>
+            </div>
+
+            <button class="logout-button" id="logoutButton">
+                <span><i class="fa-solid fa-right-from-bracket"></i></span> Log out
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="topbar-left">
+                <span class="topbar-label">YOUR PERSONAL COMPANION</span>
+            </div>
+
+            <div class="topbar-right">
+    <span class="today-date" id="currentDate"></span>
+
+    <button type="button"
+            class="notification-button"
+            id="notificationButton"
+            aria-label="Open notifications">
+         <i class="fa-solid fa-snowman"></i>
+        <span class="notification-count" id="notificationCount" hidden>0</span>
+    </button>
+
+    <div class="profile-initial" id="profileInitial">S</div>
+</div>
+
+        </header>
+
+        <!-- NOTIFICATION CENTRE -->
+<section class="notification-panel" id="notificationPanel" hidden>
+
+    <div class="notification-panel-heading">
+        <div>
+            <span class="eyebrow">STAY UPDATED</span>
+            <h2>Notifications</h2>
+        </div>
+
+        <button type="button" id="markAllNotificationsRead">
+            Mark all as read
+        </button>
+    </div>
+
+    <div id="notificationList" class="notification-list">
+        <p>Loading notifications...</p>
+    </div>
+
+</section>
+
+        <!-- WELCOME HERO -->
+        <section class="welcome-hero">
+
+            <div class="hero-image"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <span class="hero-eyebrow">A LITTLE MOMENT FOR YOU</span>
+
+                <h1 id="greetingHeading">Good Morning!</h1>
+
+                <p class="hero-message" id="dailyGreeting">
+                    A new day brings new little possibilities.
+                </p>
+
+                <div class="hero-tagline">
+                    हर पल, आपके संग।
+                </div>
+            </div>
+
+            <div class="hero-decoration">
+                <div></div>
+                <span>YOUR DAY, YOUR WAY</span>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACCESS -->
+        
+
+
+
+        <!-- MAIN AI FEATURES -->
+        <section class="main-experiences-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">HERE WHEN YOU NEED US</span>
+                    <h2>Your Saathi companions</h2>
+                    <p>Someone to talk to, and someone to help you stay safe.</p>
+                </div>
+            </div>
+
+            <div class="main-experience-grid">
+
+                <a href="voice-assistant.html" class="experience-card voice-card">
+                    <div class="experience-symbol"><i class="fa-solid fa-microphone-lines"></i></div>
+
+                    <div class="experience-content">
+                        <span class="card-eyebrow">LET'S HAVE A CHAT</span>
+                        <h3>Talk with Saathi</h3>
+                        <p>Have a conversation, ask questions or simply share what's on your mind.</p>
+                        <span class="experience-link">Start a conversation <i class="fa-solid fa-location-arrow"></i></span>
+                    </div>
+                </a>
+
+
+<a href="chat-assistant.html" class="experience-card voice-card">
+
+    <div class="experience-symbol">
+        <i class="fa-solid fa-comments"></i>
+    </div>
+
+    <div class="experience-content">
+
+        <span class="card-eyebrow">
+            YOUR STRANDS-POWERED COMPANION
+        </span>
+
+        <h3>Chat with Saathi</h3>
+
+        <p>
+            Ask for help, plan your day and create reminders
+            through a friendly conversation.
+        </p>
+
+        <span class="experience-link">
+            Start chatting
+            <i class="fa-solid fa-location-arrow"></i>
+        </span>
+
+    </div>
+
+</a>
+
+
+                <a href="scam-assistant.html" class="experience-card safety-card">
+                    <div class="experience-symbol"><i class="fa-solid fa-shield"></i></div>
+
+                    <div class="experience-content">
+                        <span class="card-eyebrow">YOUR DIGITAL SAFETY COMPANION</span>
+                        <h3>Scam Safety</h3>
+                        <p>Check suspicious messages and links before trusting them.</p>
+                        <span class="experience-link">Check something suspicious <i class="fa-solid fa-location-arrow"></i></span>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- DAILY OVERVIEW -->
+        <section class="daily-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">A GENTLE PLAN</span>
+                    <h2>Let's look at your day</h2>
+                    <p>A few things to make today a little easier.</p>
+                </div>
+            </div>
+
+            <div class="daily-grid">
+
+                <!-- APPOINTMENTS -->
+                <article class="appointment-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="card-eyebrow">DON'T MISS A MOMENT</span>
+                            <h3>Upcoming appointments</h3>
+                        </div>
+
+                        <span class="panel-icon"><i class="fa-solid fa-business-time"></i></span>
+                    </div>
+
+                    <div id="appointmentList" class="appointment-list">
+                        <div class="empty-appointment">
+                            <span class="empty-icon">＋</span>
+                            <p>No appointments added yet.</p>
+                            <small>Your important plans will appear here.</small>
+                        </div>
+                    </div>
+
+                    <button class="add-appointment-button" id="addAppointmentButton">
+                        <span>＋</span> Add an appointment
+                    </button>
+
+                </article>
+
+
+                <!-- REMINDERS -->
+                <article class="reminder-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="card-eyebrow">A LITTLE NUDGE</span>
+                            <h3>Today's reminders</h3>
+                        </div>
+
+                        <span class="panel-icon"><i class="fa-solid fa-bell"></i></span>
+                    </div>
+
+                    <div id="reminderList" class="reminder-list">
+                        <div class="reminder-item">
+                            <span class="reminder-dot"></span>
+                            <div>
+                                <strong>Your daily routine</strong>
+                                <small>Saved reminders will appear here.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                    <button type="button" class="add-reminder-button" id="addReminderButton">
+                        <span>＋</span> Add a reminder
+                    </button>
+
+                    <a href="personal-setup.html" class="text-link">
+    Manage my routine →
+</a>
+
+</article>
+
+</div> <!-- END daily-grid -->
+
+</section> <!-- END daily-section -->
+
+
+<!-- EVERYDAY IDEAS -->
+        <section class="ideas-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">LITTLE IDEAS FOR TODAY</span>
+                    <h2>Make yourself at home</h2>
+                    <p>Small suggestions to add comfort to your day.</p>
+                </div>
+            </div>
+
+            <div class="ideas-grid">
+
+                <article class="idea-card meal-card">
+                    <div class="idea-image meal-image"></div>
+
+                    <div class="idea-content">
+                        <span class="card-eyebrow">FROM THE KITCHEN</span>
+                        <h3>Something delicious</h3>
+                        <p id="mealSuggestion">A warm, comforting meal can make an ordinary day special.</p>
+
+                        <button class="idea-action" id="mealRefreshButton">
+                            Another idea ↗
+                        </button>
+                    </div>
+                </article>
+
+                <article class="idea-card clothing-card">
+                    <div class="idea-image clothing-image"></div>
+
+                    <div class="idea-content">
+                        <span class="card-eyebrow">A LITTLE STYLE</span>
+                        <h3>What shall I wear?</h3>
+                        <p id="clothingSuggestion">Comfortable clothes and your favourite colours are always a lovely choice.</p>
+
+                        <span class="idea-note" id="weatherStatus">
+                            Weather-based suggestions coming soon
+                        </span>
+                    </div>
+                </article>
+
+                <article class="thought-card">
+                    <span class="thought-mark">“</span>
+                    <span class="card-eyebrow">A THOUGHT FOR TODAY</span>
+
+                    <p id="dailyThought">
+                        You don't have to hurry through life. Beautiful things take their own time.
+                    </p>
+
+                    <span class="thought-footer">A little reminder from Saathi</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- OTHER SAATHI FEATURES -->
+        <section class="experiences-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">STAY CONNECTED & CURIOUS</span>
+                    <h2>More from Saathi</h2>
+                    <p>Little ways to stay connected and keep discovering.</p>
+                </div>
+            </div>
+
+            <div class="experience-grid">
+
+                <a href="care-circle.html" class="experience-card care-card">
+                    <div class="experience-symbol"><i class="fa-solid fa-heart"></i></div>
+
+                    <div>
+                        <span class="card-eyebrow">PEOPLE WHO MATTER</span>
+                        <h3>My Care Circle</h3>
+                        <p>Keep your trusted family and caregiver connections close.</p>
+                    </div>
+
+                    <span class="experience-arrow">↗</span>
+                </a>
+
+                <a href="learn.html" class="experience-card learn-card">
+                    <div class="experience-symbol"><i class="fa-solid fa-hexagon-nodes"></i></div>
+
+                    <div>
+                        <span class="card-eyebrow">KEEP DISCOVERING</span>
+                        <h3>Learn Something New</h3>
+                        <p>Explore simple digital tips and everyday safety lessons.</p>
+                    </div>
+
+                    <span class="experience-arrow">↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            <span>Saathi · हर पल, आपके संग।</span>
+            <span>Made with care, for everyday moments.</span>
+        </footer>
+
+    </main>
+
+
+    <!-- APPOINTMENT MODAL -->
+    <div class="modal-backdrop" id="appointmentModal" aria-hidden="true">
+        <div class="appointment-modal">
+
+            <div class="modal-heading">
+                <div>
+                    <span class="eyebrow">A PLAN TO REMEMBER</span>
+                    <h2 id="appointmentModalTitle">Add an appointment</h2>
+                </div>
+
+                <button type="button" class="modal-close" id="closeAppointmentModal" aria-label="Close">×</button>
+            </div>
+
+            <form id="appointmentForm">
+                <input type="hidden" id="appointmentId">
+
+                <label for="appointmentTitle">What is the appointment?</label>
+                <input type="text" id="appointmentTitle" placeholder="e.g. Doctor's appointment" required maxlength="120">
+
+                <div class="form-row">
+                    <div>
+                        <label for="appointmentDate">Date</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+
+                    <div>
+                        <label for="appointmentTime">Time</label>
+                        <input type="time" id="appointmentTime" required>
+                    </div>
+                </div>
+
+                <label for="appointmentLocation">Location</label>
+                <input type="text" id="appointmentLocation" placeholder="Where is it?">
+
+                <label for="appointmentReminder">Remind me before</label>
+                <select id="appointmentReminder">
+                    <option value="10">10 minutes</option>
+                    <option value="30" selected>30 minutes</option>
+                    <option value="60">1 hour</option>
+                    <option value="1440">1 day</option>
+                </select>
+
+                <label for="appointmentNotes">Additional notes (optional)</label>
+                <textarea id="appointmentNotes" rows="3" placeholder="Anything you'd like to remember?"></textarea>
+
+                <p class="form-message" id="appointmentFormMessage" role="status"></p>
+
+                <button type="submit" class="save-appointment-button" id="saveAppointmentButton">
+                    Save appointment
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- CUSTOM REMINDER MODAL -->
+    <div class="modal-backdrop" id="reminderModal" aria-hidden="true">
+        <div class="appointment-modal reminder-modal">
+
+            <div class="modal-heading">
+                <div>
+                    <span class="eyebrow">A GENTLE REMINDER</span>
+                    <h2 id="reminderModalTitle">Add a reminder</h2>
+                </div>
+
+                <button type="button" class="modal-close" id="closeReminderModal" aria-label="Close">×</button>
+            </div>
+
+            <form id="reminderForm">
+
+                <input type="hidden" id="reminderId">
+
+                <label for="reminderTitle">What should we remind you about?</label>
+                <input type="text" id="reminderTitle" placeholder="e.g. Call my daughter" maxlength="120" required>
+
+                <div class="form-row">
+                    <div>
+                        <label for="reminderDate">Date</label>
+                        <input type="date" id="reminderDate" required>
+                    </div>
+
+                    <div>
+                        <label for="reminderTime">Time</label>
+                        <input type="time" id="reminderTime" required>
+                    </div>
+                </div>
+
+                <label for="reminderNotes">Additional notes (optional)</label>
+                <textarea id="reminderNotes" rows="3" placeholder="Anything else to remember?"></textarea>
+
+                <p class="form-message" id="reminderFormMessage" role="status"></p>
+
+                <button type="submit" class="save-appointment-button" id="saveReminderButton">
+                    Save reminder
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+
+<script src="../js_files/translations2.js"></script>
+<script src="../js_files/dashboard.js"></script>
+</body>
+</html>
