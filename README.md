@@ -25,7 +25,7 @@ Many elderly people live alone or spend long periods without immediate support. 
 - Personalized Setup: Users can configure their daily routines, reminder preferences, and care connections according to their individual needs.
 
 
- #Who is it for?
+ # Who is it for?
 
 Saathi supports three account types:
 1. Elders:  People who want assistance managing daily routines and staying connected.
