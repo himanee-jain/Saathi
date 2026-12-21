@@ -1,6 +1,6 @@
 Deployed Link : https://saathi-companion.duckdns.org
 
-Demo Video: https://youtu.be/fBb_quND4yM?si=1zUUMfnTW2ia3GGf
+Demo Video: https://drive.google.com/file/d/1evHGySd2QVIz2aPTRwR3M6OUbwux73uv/view?usp=drivesdk
 
 #Saathi – हर पल, आपके संग।
 
@@ -38,9 +38,9 @@ Saathi is built using Java Spring Boot, MySQL, HTML, CSS, JavaScript, and Python
 
 # How did you use AWS in your project? 
 
-AWS Strands Agents SDK   - Used to built AI Chatbot  (Open-source AWS agent framework used to build AI Assistant)                                                                                                                                                  
-Amazon EC2 - To Host the application on a cloud-based Ubuntu Server                                                         
-AWS Cloud Infrastructure - Provides the environment for deploying and running the application
+1. AWS Strands Agents SDK   - Used to built AI Chatbot  (Open-source AWS agent framework used to build AI Assistant)                                                  
+2. Amazon EC2 - To Host the application on a cloud-based Ubuntu Server                                                         
+3. AWS Cloud Infrastructure - Provides the environment for deploying and running the application
 
 
 # What makes Saathi different?
