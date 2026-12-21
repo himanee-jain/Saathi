@@ -1,5 +1,7 @@
 Deployed Link : https://saathi-companion.duckdns.org
 
+Demo Video: https://youtu.be/fBb_quND4yM?si=1zUUMfnTW2ia3GGf
+
 #Saathi – हर पल, आपके संग।
 
 Saathi is an AI-powered elderly care and personal companion web application designed to make everyday life safer, easier, and more connected for elderly people and individuals who need assistance with their daily routines.
