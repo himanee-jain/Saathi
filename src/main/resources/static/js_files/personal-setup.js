@@ -1252,7 +1252,8 @@ function renumberMedicineTimes() {
         const schedules = collectSchedules();
 
         const payload = {
-            userId: Number(userId),
+    userId: Number(userId),
+    currentStep: currentStep + 1,
 
             wakeTime: routine.wakeTime,
             breakfastTime: routine.breakfastTime,
