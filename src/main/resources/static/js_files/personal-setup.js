@@ -1302,8 +1302,7 @@ function renumberMedicineTimes() {
         finishBtn.textContent = t("saving");
 
         try {
-            const response = await fetch("http://localhost:8080/api/personal-setup/save", {
-                method: "POST",
+const response = await fetch("/api/personal-setup/save", {                method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
             });
@@ -1354,8 +1353,8 @@ function renumberMedicineTimes() {
         finishBtn.textContent = t("sending");
 
         try {
-            const response = await fetch("http://localhost:8080/api/caregiver/request", {
-                method: "POST",
+const response = await fetch("/api/caregiver/request", {
+                    method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
             });
@@ -1424,7 +1423,7 @@ function renumberMedicineTimes() {
         }
 
         try {
-            const response = await fetch(`http://localhost:8080/api/caregiver/status/${userId}`);
+const response = await fetch(`/api/caregiver/status/${userId}`);
             const result = await response.json();
 
             if (!response.ok || !result.success) {
